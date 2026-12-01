@@ -1,3 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+spec: {}
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -32,3 +38,5 @@ spec:
             port: 80
           initialDelaySeconds: 3
           periodSeconds: 5
+
+---
