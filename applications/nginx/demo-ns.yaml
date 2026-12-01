@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  creationTimestamp: "2026-12-01T10:07:29Z"
+  labels:
+    kubernetes.io/metadata.name: demo
+  name: demo
+  resourceVersion: "114732"
+  uid: dee962a2-6280-456c-8c5b-89fa95bb8e86
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active
