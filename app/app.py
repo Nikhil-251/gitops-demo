@@ -3,7 +3,7 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 VERSION = os.environ.get("APP_VERSION", "dev")
-MESSAGE = "Hello from GitOps CI/CD"
+MESSAGE = "Hello from GitOps CI/CD - release v2"
 
 
 def payload():
