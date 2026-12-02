@@ -6,4 +6,4 @@ resources:
 images:
   - name: hello-gitops
     newName: ghcr.io/nikhil-251/hello-gitops
-    newTag: sha-a7dadfe
+    newTag: sha-1eb5206
