@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+    name: nginx-helm-list
+    namespace: argocd
+spec:
+    goTemplate: true
+    goTemplateOptions: ["missingkey=error"]
+    generators:
+        - list:
+            elements:
+                - cluster: in-cluster
+                  replicas: "1"
+                - cluster: staging
+                  replicas: "2"
+    template:
+        metadata:
+            name: 'helm-{{.cluster}}'
+            finalizers:
+                - resources-finalizer.argocd.argoproj.io
+        spec:
+            project: default
+            source:
+                repoURL: https://github.com/Nikhil-251/gitops-demo.git
+                targetRevision: main
+                path: helm/nginx-chart
+                helm:
+                    valueFiles:
+                        - values-dev.yaml
+                    parameters:
+                        - name: replicaCount
+                          value: '{{.replicas}}'
+            destination:
+                name: '{{.cluster}}'
+                namespace: nginx-appset
+            syncPolicy:
+                automated:
+                    prune: true
+                    selfHeal: true
+                syncOptions:
+                    - CreateNamespace=true
