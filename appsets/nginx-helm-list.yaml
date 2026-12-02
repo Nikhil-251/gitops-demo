@@ -12,7 +12,7 @@ spec:
                 - cluster: in-cluster
                   replicas: "1"
                 - cluster: staging
-                  replicas: "2"
+                  replicas: "3"
     template:
         metadata:
             name: 'helm-{{.cluster}}'
