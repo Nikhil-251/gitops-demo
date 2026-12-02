@@ -1,0 +1,2 @@
+#never commit unencrypted secrets
+*.unsealed.yaml
