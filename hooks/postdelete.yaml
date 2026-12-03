@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postdelete-cleanup
+  annotations:
+    argocd.argoproj.io/hook: PostDelete
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: cleanup
+          image: busybox:1.36
+          command: ["sh", "-c", "echo \"[PostDelete] removing DNS record web.hooks-demo.example $(date +%T)\"; sleep 10; echo \"[PostDelete] external cleanup complete\""]
