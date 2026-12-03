@@ -1,2 +1,6 @@
 #never commit unencrypted secrets
 *.unsealed.yaml
+# Terraform local files and state - never commit state
+.terraform/
+*.tfstate
+*.tfstate.*
