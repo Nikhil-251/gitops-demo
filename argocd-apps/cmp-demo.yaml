@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cmp-demo
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Nikhil-251/gitops-demo.git
+    targetRevision: main
+    path: cmp/hello-template
+    plugin:
+      name: sed-template
+      env:
+        - name: GREETING
+          value: "Hello from a Config Management Plugin"
+        - name: REPLICAS
+          value: "2"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cmp-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
