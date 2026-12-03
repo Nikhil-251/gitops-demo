@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hooks-demo
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Nikhil-251/gitops-demo.git
+    targetRevision: main
+    path: hooks
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hooks-demo
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
